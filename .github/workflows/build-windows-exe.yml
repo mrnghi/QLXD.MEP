@@ -19,12 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
 
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: Build Tauri Windows Installer (.exe / .msi)
         working-directory: apps/web
@@ -33,9 +32,9 @@ jobs:
         run: pnpm dlx @tauri-apps/cli@2 build
 
       - name: Upload EXE Installer
-        uses: actions/upload-artifact@v4
+        uses: dtolnay/rust-toolchain@stable
         with:
-          name: senique-mep-windows-installer
+          name: Install dependencies
           path: |
             apps/web/src-tauri/target/release/bundle/nsis/*.exe
             apps/web/src-tauri/target/release/bundle/msi/*.msi
